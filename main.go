@@ -1,10 +1,12 @@
 package main
 
 import (
-	"os"
-	"github.com/gin-gonic/gin"
+	"fmt"
 	"go-fram/config"
 	"go-fram/internal"
+	"os"
+
+	"github.com/gin-gonic/gin"
 )
 
 func main() {
@@ -25,7 +27,9 @@ func main() {
 	r := gin.Default()
 	r.POST("/register", internal.Register(db))
 	r.POST("/login", internal.Login(db))
-	r.GET("/protected", internal.AuthMiddleware(), func(c *gin.Context) {
+	r.GET("/protected", internal.AuthMiddleware(), func(ctx *gin.Context) {
+		fmt.Println("Protected route accessed")
+	},func(c *gin.Context) {
 		c.JSON(200, gin.H{"message": "You are authenticated!"})
 	})
 
